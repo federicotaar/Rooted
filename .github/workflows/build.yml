@@ -23,7 +23,9 @@ jobs:
         run: |
           set -o pipefail
           UDID=$(xcrun simctl list devices available | grep -m1 "iPhone" | grep -oE '[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}')
-          xcodebuild -project Rooted.xcodeproj -scheme Rooted -sdk iphonesimulator -destination "id=$UDID" -derivedDataPath testbuild CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY="-" test 2>&1 | tail -40
+          xcodebuild -project Rooted.xcodeproj -scheme Rooted -sdk iphonesimulator -destination "id=$UDID" -derivedDataPath testbuild CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY="-" build-for-testing 2>&1 | tail -5
+          rm -rf testbuild/Build/Products/Debug-iphonesimulator/Rooted.app/PlugIns
+          xcodebuild -project Rooted.xcodeproj -scheme Rooted -sdk iphonesimulator -destination "id=$UDID" -derivedDataPath testbuild test-without-building 2>&1 | tail -40
       - name: Build unsigned device IPA
         run: |
           set -o pipefail
@@ -37,6 +39,7 @@ jobs:
         run: |
           set -x
           xcodebuild -project Rooted.xcodeproj -scheme Rooted -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath simbuild CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY="-" build 2>&1 | tail -20
+          rm -rf simbuild/Build/Products/Debug-iphonesimulator/Rooted.app/PlugIns
           UDID=$(xcrun simctl list devices available | grep -m1 "iPhone" | grep -oE '[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}')
           xcrun simctl boot $UDID
           sleep 10
