@@ -35,6 +35,9 @@ jobs:
           xcrun simctl boot $UDID
           sleep 10
           xcrun simctl install $UDID simbuild/Build/Products/Debug-iphonesimulator/Rooted.app
+          xcrun simctl launch $UDID com.federicotaar.rooted -onboarded YES -userName Fred || true
+          sleep 12
+          xcrun simctl terminate $UDID com.federicotaar.rooted || true
           mkdir -p shots
           run_shot() {
             xcrun simctl terminate $UDID com.federicotaar.rooted || true
