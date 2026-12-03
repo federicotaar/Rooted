@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/assets/assets/banner.png" alt="Rooted - Grow in faith, together." width="100%">
+  <img src="assets/banner.png" alt="Rooted - Grow in faith, together." width="100%">
 </p>
 
 # Rooted
@@ -18,16 +18,16 @@ Grow in faith, together. Rooted is an iPhone app for Christians who want a quiet
 
 ## Screenshots
 
-<p align="center">
-  <img src="assets/screenshots/assets/screenshots/assets/screenshots/today.png" width="230" alt="Today tab">
-  <img src="assets/screenshots/assets/screenshots/assets/screenshots/bible.png" width="230" alt="Bible reader">
-  <img src="assets/screenshots/assets/screenshots/assets/screenshots/chapter.png" width="230" alt="Chapter reading">
-</p>
-<p align="center">
-  <img src="assets/screenshots/assets/screenshots/assets/screenshots/together.png" width="230" alt="Together tab">
-  <img src="assets/screenshots/assets/screenshots/assets/screenshots/group.png" width="230" alt="Group page">
-  <img src="assets/screenshots/assets/screenshots/assets/screenshots/prayer.png" width="230" alt="Prayer journal">
-</p>
+<table>
+  <tr>
+    <td><img src="assets/screenshots/today.png" width="220" alt="Today tab"></td>
+    <td><img src="assets/screenshots/bible.png" width="220" alt="Bible reader"></td>
+    <td><img src="assets/screenshots/chapter.png" width="220" alt="Chapter reading"></td>
+    <td><img src="assets/screenshots/together.png" width="220" alt="Together tab"></td>
+    <td><img src="assets/screenshots/group.png" width="220" alt="Group page"></td>
+    <td><img src="assets/screenshots/prayer.png" width="220" alt="Prayer journal"></td>
+  </tr>
+</table>
 
 ## Status
 
