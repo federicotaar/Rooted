@@ -12,7 +12,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack sources
         run: |
-          for z in $(ls ./*.zip | sort); do unzip -o "$z"; done
+          chflags -R nouchg . 2>/dev/null || true
+          for z in $(ls ./*.zip | sort); do
+            if ! unzip -o "$z"; then
+              echo "first unzip failed for $z; clearing file flags and retrying"
+              chflags -R nouchg . 2>/dev/null || true
+              unzip -o "$z"
+            fi
+          done
           ls
       - name: Install XcodeGen
         run: brew install xcodegen
