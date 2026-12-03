@@ -13,7 +13,14 @@ Grow in faith, together. Rooted is an iPhone app for Christians who want a quiet
 - **Prayer journal**: private prayers, tracked as open or answered. Journal text never leaves your account's private space.
 - **Together**: add friends by invite code, create or join small groups, share verses, and post a "Today card" (what you read, a short note, a tag) with visibility controls: all friends, one group, or only you.
 - **Groups**: member list, group Today cards, and a prayer wall where the group can say "I prayed".
-- **Profile**: streaks and stats, translation picker (KJV / WEB), light or dark mode, Live or Demo backend switch, and full data deletion.
+- **Bible trivia**: 5 fresh questions a day from a 40+ question bank, shareable with friends.
+- **Accountability partners, meetups, encouragement wall**: walk with one friend, plan a meetup, leave a kind word on the group wall.
+- **Widgets**: verse of the day + streak on the Home Screen and Lock Screen (inline, circular and rectangular).
+- **Prayer timer with Live Activity**: a quiet timer on your Lock Screen and Dynamic Island while you pray.
+- **Verse notes**: long-press any verse to write a private note; tap still highlights.
+- **Reminders**: local notifications for verse of the day, prayer time and streak-saver, set from Profile.
+- **Siri / App Intents**: "Verse of the day", "Log prayer" and "Log reading" shortcuts.
+- **Profile**: streaks and stats, translation picker (KJV / WEB), light or dark mode, reminder times, Live or Demo backend switch, and full data deletion.
 - **Works offline**: a built-in demo backend lets you try everything without an account.
 
 ## Screenshots
@@ -37,7 +44,14 @@ Actively developed. What works today:
 - [x] Bible reader with reading plans
 - [x] Prayer journal
 - [x] Friends, groups, prayer wall, Today cards
+- [x] Bible trivia, accountability partners, meetups, encouragement wall
 - [x] Live backend (accounts, friend codes, groups, feed, prayer wall)
+- [x] Verse-of-the-day + streak widgets (Home Screen and Lock Screen)
+- [x] Prayer timer Live Activity (Lock Screen + Dynamic Island)
+- [x] Verse notes, highlights and book search
+- [x] Local reminders (verse, prayer, streak-saver) and App Intents
+- [x] Unit tests run on CI (non-blocking for now)
+- [x] Backend token stored in the Keychain
 - [x] CI: every push builds an unsigned IPA and takes simulator screenshots
 
 Still to come: see the roadmap below. The app is built and tested in the iOS Simulator on CI; it has not yet been run on a physical iPhone.
@@ -91,12 +105,9 @@ Issues and pull requests are welcome. If you build on top of this project, keep 
 
 ## Roadmap
 
-- [ ] Bible trivia, accountability partners, meetups, encouragement wall
-- [ ] Widgets, App Intents and Live Activities
-- [ ] Notifications and daily reminders
-- [ ] Screen time and Focus mode integration
-- [ ] Verse notes, highlights and search
-- [ ] Tests and App Store release
+- [ ] Screen time / Focus mode integration (needs a special Apple entitlement - see APPSTORE.md)
+- [ ] Email / Sign in with Apple (accounts are anonymous today)
+- [ ] App Store release ($99/year developer account)
 
 ## License
 
