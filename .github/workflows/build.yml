@@ -36,12 +36,21 @@ jobs:
           sleep 10
           xcrun simctl install $UDID simbuild/Build/Products/Debug-iphonesimulator/Rooted.app
           mkdir -p shots
-          for t in 0 1 2 3 4; do
+          run_shot() {
             xcrun simctl terminate $UDID com.federicotaar.rooted || true
-            xcrun simctl launch $UDID com.federicotaar.rooted -onboarded YES -startTab $t -userName Fred
-            sleep 6
-            xcrun simctl io $UDID screenshot shots/tab$t.png
-          done
+            xcrun simctl launch $UDID com.federicotaar.rooted -onboarded YES -userName Fred -startTab $2 $3 $4 $5 $6
+            sleep 9
+            xcrun simctl io $UDID screenshot shots/$1.png
+          }
+          run_shot today 0
+          run_shot post 0 -debugRoute post -backendMode demo
+          run_shot bible 1
+          run_shot chapter 1 -debugRoute chapter
+          run_shot together 2 -backendMode demo
+          run_shot group 2 -debugRoute group -backendMode demo
+          run_shot prayer 3
+          run_shot prayeradd 3 -debugRoute prayer
+          run_shot profile 4
           xcrun simctl terminate $UDID com.federicotaar.rooted || true
           xcrun simctl launch $UDID com.federicotaar.rooted -onboarded NO
           sleep 5
