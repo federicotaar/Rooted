@@ -70,6 +70,7 @@ jobs:
           run_shot prayer 3
           run_shot prayeradd 3 -debugRoute prayer
           run_shot profile 4
+          run_shot focus 4 -debugRoute focus
           xcrun simctl terminate $UDID com.federicotaar.rooted || true
           xcrun simctl launch $UDID com.federicotaar.rooted -onboarded NO
           sleep 5
